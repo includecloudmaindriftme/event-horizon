@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>未知 · 物理开始失语的地方 | 事件视界</title>
+<meta name="description" content="信息悖论与三种尚未被证实的立场：越过事件视界之后，物理开始失语。">
+<meta name="theme-color" content="#06070b">
+<script>document.documentElement.className += ' js';</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="frontier">
+
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<header class="site-head">
+  <a class="brand" href="index.html"><span class="brand__dot"></span>事件视界<span class="brand__en">EVENT HORIZON</span></a>
+  <nav class="nav">
+    <a href="index.html">远观</a>
+    <a href="anatomy.html">剖面</a>
+    <a href="gravity.html">坠落</a>
+    <a href="evidence.html">看见</a>
+    <a href="frontier.html" class="is-current">未知</a>
+  </nav>
+  <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" data-on="false" aria-label="开启或关闭声音" title="声音（M）">
+    <i></i><i></i><i></i>
+  </button>
+</header>
+<div class="progress"><i id="progressBar"></i></div>
+
+<main>
+
+  <section class="page-head">
+    <div class="wide">
+      <span class="dist-tag">第五次接近 · 视界以内</span>
+      <h1>物理开始失语的地方</h1>
+      <p class="lead" data-reveal>前四页讨论的内容都有观测或实验支持。这一页不同：这里的问题至今没有答案，只有若干相互竞争的猜想。</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="chapter"><span>悖论</span></div>
+      <h2 data-reveal>一本书烧掉之后，信息去哪了</h2>
+      <p data-reveal>量子力学的演化是幺正的：初态决定末态，末态也可以反推初态。一本书烧掉之后，理论上仍可从灰烬与辐射的微观状态中还原它的全部内容。信息守恒是这条规则的直接结果。</p>
+      <p data-reveal>黑洞似乎是例外。它吞入物质，只向外发出热谱的霍金辐射；若辐射完全热化，就不携带落入物质的任何信息。黑洞蒸发殆尽之后，这些信息便无处可寻。</p>
+      <p data-reveal>这个问题已争论近五十年。霍金与索恩曾与普雷斯基尔就此打赌，主张信息确实丢失；2004 年霍金承认赌输，但问题的解决方式至今仍有争议。下面三种是目前的主要立场，一次展开一种。</p>
+
+      <div class="choices" data-reveal>
+        <button class="choice" data-pick="lost" aria-expanded="false">
+          <span class="choice__q"><i>01</i>信息真的被销毁了</span>
+          <span class="choice__a">若霍金辐射严格热化，黑洞蒸发后落入物质的信息即永久消失，量子力学的幺正性被破坏。代价是动摇整个量子理论的基础。这一立场缺少支持者，但至今没有被观测排除。</span>
+        </button>
+        <button class="choice" data-pick="hologram" aria-expanded="false">
+          <span class="choice__q"><i>02</i>信息藏在视界上</span>
+          <span class="choice__a">全息原理：一个三维区域内的全部信息，可以完整编码在其二维边界上。按这一图像，落入物质的全部信息保留在视界的微观自由度中，容量与面积成正比，而非体积。这一思路后来影响了量子引力与凝聚态物理的交叉研究。</span>
+        </button>
+        <button class="choice" data-pick="escape" aria-expanded="false">
+          <span class="choice__q"><i>03</i>信息随辐射逃出来了</span>
+          <span class="choice__a">霍金辐射并非严格随机：辐射量子之间存在微弱关联，累积起来足以携带落入物质的信息。近年的量子极端面与岛屿公式计算支持这一结论，但完整自洽的机制尚未写出。这是目前接受度最高的一条路径。</span>
+        </button>
+      </div>
+
+      <hr class="rule">
+
+      <div class="chapter"><span>澄清</span></div>
+      <h2 data-reveal>白洞和虫洞，目前只是解</h2>
+      <p data-reveal>把史瓦西解作时间反演，得到一个只向外输出、不接受输入的解，称为白洞。把克尔解作最大延拓，会出现连接两个渐近区域的桥，即爱因斯坦—罗森桥。两者都是方程的解，但没有观测支持；而且极不稳定，任何扰动都会使桥闭合。</p>
+      <p data-reveal>这些解标记的是理论自身的边界。数学上允许与物理上存在之间，还缺一个观测证据：到目前为止，白洞与可穿越虫洞都没有任何观测支持。</p>
+
+      <blockquote class="quote" data-reveal>在黑洞内部，广义相对论与量子力学必须同时成立，而两者目前并不相容。<cite>— 关于量子引力</cite>
+      </blockquote>
+
+      <hr class="rule">
+
+      <h2 data-reveal>旅程到这里结束</h2>
+      <p data-reveal>越过视界之后，对外部观测者而言，你的信号被无限红移，图像冻结在视界上；对你而言，自由落体只持续了不到一分钟（以 Sgr A* 计），随后抵达经典理论失效的区域。</p>
+      <p data-reveal>这些过程全部发生在方程与模拟之中。此刻你仍在地球上，距 M87* 约五千五百万光年。</p>
+    </div>
+  </section>
+
+  <section class="crossing" id="crossing">
+    <span class="crossing__label" data-reveal>事件视界 · 单程</span>
+    <h2 class="crossing__title" data-reveal>越过视界</h2>
+    <p class="crossing__lede" data-reveal>选一个立场，它会决定你回到哪里。视界之内没有回程。</p>
+    <button class="crossing__btn" id="crossBtn" type="button" aria-label="越过视界" data-reveal>
+      <span class="crossing__ring" aria-hidden="true"></span>
+      <span class="crossing__ring crossing__ring--2" aria-hidden="true"></span>
+      <span class="crossing__txt">确认越过</span>
+    </button>
+    <span class="crossing__note" id="crossNote" data-reveal>单程 · 不可返回</span>
+  </section>
+
+</main>
+
+<div class="gate" id="gate" aria-hidden="true"><canvas></canvas></div>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="mono">数据来源：EHT Collaboration（2019、2022）· LIGO/Virgo GW150914 · Hawking (1974)</p>
+    <a href="index.html">← 回到起点</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">声音已开启 · 按 M 静音</div>
+
+<script src="assets/audio.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>

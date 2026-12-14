@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>坠落 · 时空被压弯之后 | 事件视界</title>
+<meta name="description" content="拖动质量看时空网格如何凹陷，拖动距离看时间流逝如何变慢，以及在视界处会不会被潮汐力撕开。">
+<meta name="theme-color" content="#06070b">
+<script>document.documentElement.className += ' js';</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="gravity">
+
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<header class="site-head">
+  <a class="brand" href="index.html"><span class="brand__dot"></span>事件视界<span class="brand__en">EVENT HORIZON</span></a>
+  <nav class="nav">
+    <a href="index.html">远观</a>
+    <a href="anatomy.html">剖面</a>
+    <a href="gravity.html" class="is-current">坠落</a>
+    <a href="evidence.html">看见</a>
+    <a href="frontier.html">未知</a>
+  </nav>
+  <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" data-on="false" aria-label="开启或关闭声音" title="声音（M）">
+    <i></i><i></i><i></i>
+  </button>
+</header>
+<div class="progress"><i id="progressBar"></i></div>
+
+<main>
+
+  <section class="page-head">
+    <div class="wide">
+      <span class="dist-tag">第三次接近 · 10 km</span>
+      <h1>时空被压弯之后</h1>
+      <p class="lead" data-reveal>广义相对论把引力归结为时空几何：自由下落的物体不受任何力，只沿测地线运动。黑洞附近的测地线，多数终止于中心。</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wide">
+      <div class="panel" data-reveal>
+        <span class="panel__label">时空曲率 · 示意图，非等比</span>
+        <canvas id="grid" class="grid-canvas" aria-label="时空网格随中心质量增大而凹陷加深"></canvas>
+        <div class="controls">
+          <div class="control">
+            <div class="control__head">
+              <span>中心天体质量</span>
+              <b id="massOut">0.55 × 10⁹ M☉</b>
+            </div>
+            <input type="range" id="massSlider" min="0.1" max="1" step="0.01" value="0.55" aria-label="中心天体质量">
+          </div>
+        </div>
+        <p class="mono" style="margin-top:1.4rem">网格代表空间坐标，其形变表示曲率。质量越大，同一半径处的凹陷越深，经过的光线偏折越明显。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="chapter"><span>方程 · 一</span></div>
+      <h2 data-reveal>引力是时空的几何</h2>
+      <p data-reveal>牛顿的表述是：两个有质量的物体之间存在吸引力。这一表述在弱场、低速条件下精度极高，足以把探测器送到木星。它没有说明作用如何传递，也没有解释引力质量与惯性质量为何严格相等。</p>
+      <p data-reveal>广义相对论给出的解释是：质量改变周围时空的度规，物体沿其中的测地线运动。地球的公转轨道，是太阳造成的弯曲时空中最接近直线的一条路径。</p>
+      <p data-reveal>当质量被压缩到足够小的尺度，逃逸速度达到光速，任何向外的路径都不再通向无穷远。这一临界半径即史瓦西半径，也就是视界。</p>
+
+      <hr class="rule">
+
+      <div class="chapter"><span>方程 · 二</span></div>
+      <h2 data-reveal>离得越近，你的钟越慢</h2>
+      <p data-reveal>引力势越低，固有时流逝越慢。这是可测量的效应：导航卫星的时钟每天需要校正约 38 微秒，否则定位误差每天累积到十公里量级。</p>
+      <p data-reveal>在视界附近，这一效应趋于极端。下面的滑杆设定一艘可以悬停的飞船，停在距视界 r 处，与远方观测者比对时钟。</p>
+
+      <div class="panel" data-reveal>
+        <span class="panel__label">时间膨胀 · 悬停观察者</span>
+        <div class="control__head">
+          <span>距视界的距离</span>
+          <b id="distOut">3.00 Rs</b>
+        </div>
+        <input type="range" id="distSlider" min="1.05" max="20" step="0.05" value="3" aria-label="距视界距离">
+        <div class="readout">
+          <div>
+            <b id="outTime">1.22</b>
+            <span>你的 1 秒 = 外界的 N 秒</span>
+          </div>
+          <div>
+            <b id="outDist">3810 万 km</b>
+            <span>距中心的实际距离（按 Sgr A* 计）</span>
+          </div>
+          <div>
+            <b id="outV">0.408 c</b>
+            <span>该处圆轨道的绕行速度</span>
+          </div>
+        </div>
+        <p class="mono" style="margin-top:1.4rem">滑杆推到最左端，时间膨胀趋于无穷。这对应一个观测事实：在远方观测者看来，悬停者的信号间隔被无限拉长，红移趋于无穷，穿越视界的过程不会在有限时间内被观测到。自由落体者自己的钟，则照常走过有限的时间。</p>
+      </div>
+
+      <hr class="rule">
+
+      <div class="chapter"><span>身体 · 潮汐</span></div>
+      <h2 data-reveal>潮汐力与意面化</h2>
+      <p data-reveal>引力随距离衰减。在黑洞附近，这种衰减的梯度极陡：脚比头更靠近中心，受到的引力更强。两端加速度之差即潮汐加速度，它沿径向拉伸、沿横向压缩，这一过程被称为意面化（spaghettification）。</p>
+      <p data-reveal>视界处的潮汐加速度由黑洞的平均密度决定。恒星级黑洞的视界只有数十公里，跨越人体长度的差动加速度可达 10⁸ g 量级，任何物体在抵达视界之前就被扯开；M87* 的视界半径约 192 亿公里，同样的差动加速度只有 10⁻¹¹ g 量级。</p>
+      <p data-reveal>要在穿越时保持完整，应当选择一个足够大的黑洞。下面三个天体可以直接对比。</p>
+
+      <div class="tidal" data-reveal>
+        <span class="panel__label">潮汐加速度 · 视界处 · 跨越 2 m 体长</span>
+
+        <div class="tidal__stage">
+          <svg class="tidal__fig" id="tidalFig" viewBox="0 0 420 250" role="img" aria-label="潮汐力对穿越者的拉伸示意">
+            <defs>
+              <radialGradient id="tidalGlow">
+                <stop offset="0" stop-color="#ffb454" stop-opacity=".24"/>
+                <stop offset="1" stop-color="#ffb454" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="210" cy="222" r="58" fill="url(#tidalGlow)"/>
+            <circle cx="210" cy="222" r="19" fill="#04050a"/>
+            <circle cx="210" cy="222" r="23" fill="none" stroke="rgba(255,180,84,.42)" stroke-width="1"/>
+            <g class="tidal__body" id="tidalBody">
+              <g id="tidalUp">
+                <circle cx="210" cy="78" r="11" class="tidal__limb" vector-effect="non-scaling-stroke"/>
+                <line x1="210" y1="89" x2="210" y2="122" class="tidal__limb" vector-effect="non-scaling-stroke"/>
+                <line x1="210" y1="96" x2="188" y2="112" class="tidal__limb" vector-effect="non-scaling-stroke"/>
+                <line x1="210" y1="96" x2="232" y2="112" class="tidal__limb" vector-effect="non-scaling-stroke"/>
+              </g>
+              <g id="tidalLow">
+                <line x1="210" y1="122" x2="210" y2="140" class="tidal__limb" vector-effect="non-scaling-stroke"/>
+                <line x1="210" y1="140" x2="194" y2="164" class="tidal__limb" vector-effect="non-scaling-stroke"/>
+                <line x1="210" y1="140" x2="226" y2="164" class="tidal__limb" vector-effect="non-scaling-stroke"/>
+              </g>
+            </g>
+          </svg>
+
+          <div class="tidal__verdict">
+            <b id="tidalOut">2.1 × 10⁷ g</b>
+            <span>潮汐加速度，跨越 2 m 体长</span>
+            <em id="tidalVerdict">解体点在视界之外：约 59 Rs，距中心 1,780 km。</em>
+          </div>
+        </div>
+
+        <div class="picks" role="group" aria-label="选择中心天体">
+          <button type="button" data-mass="10" class="is-active" aria-pressed="true">恒星级 · 10 M☉</button>
+          <button type="button" data-mass="4300000" aria-pressed="false">人马座 A* · 4.3 × 10⁶ M☉</button>
+          <button type="button" data-mass="6500000000" aria-pressed="false">M87* · 6.5 × 10⁹ M☉</button>
+        </div>
+      </div>
+
+      <p class="mono" style="margin-top:2.5rem">下一站：看见。回到地球，看人类如何取得这些证据。</p>
+      <p style="margin-top:2rem"><a href="evidence.html">回到地球 →</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="mono">数据来源：EHT Collaboration（2019、2022）· LIGO/Virgo GW150914 · Schwarzschild (1916)</p>
+    <a href="index.html">← 回到起点</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">声音已开启 · 按 M 静音</div>
+
+<script src="assets/audio.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>

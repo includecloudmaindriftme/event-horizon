@@ -1,0 +1,10 @@
+# 文案脚本的历史副本，不随站点发布
+text/backup/
+
+# 系统与编辑器产生的杂物
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
+.vscode/
