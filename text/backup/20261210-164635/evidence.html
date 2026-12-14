@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>看见 · 人类真的拍到了它 | 事件视界</title>
+<meta name="description" content="从 1915 年的方程到 2019 年的照片：事件视界望远镜如何用八台射电望远镜拼出一颗黑洞，以及一声可以听见的引力波。">
+<meta name="theme-color" content="#06070b">
+<script>document.documentElement.className += ' js';</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="evidence">
+
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<header class="site-head">
+  <a class="brand" href="index.html"><span class="brand__dot"></span>事件视界<span class="brand__en">EVENT HORIZON</span></a>
+  <nav class="nav">
+    <a href="index.html">远观</a>
+    <a href="anatomy.html">剖面</a>
+    <a href="gravity.html">坠落</a>
+    <a href="evidence.html" class="is-current">看见</a>
+    <a href="frontier.html">未知</a>
+  </nav>
+  <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" data-on="false" aria-label="开启或关闭声音" title="声音（M）">
+    <i></i><i></i><i></i>
+  </button>
+</header>
+<div class="progress"><i id="progressBar"></i></div>
+
+<main>
+
+  <section class="page-head">
+    <div class="wide">
+      <span class="dist-tag">第四次接近 · 回到地球</span>
+      <h1>人类真的拍到了它</h1>
+      <p class="lead" data-reveal>一百年前，它只是方程里一个令人不安的解。二十年前，它还是教科书上的插图。2019 年 4 月 10 日，它变成了一张有像素、有噪点、被印在所有报纸头版的图。</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="chapter"><span>时间线</span></div>
+      <h2 data-reveal>从一行方程到一张照片</h2>
+
+      <ol class="timeline">
+        <li data-reveal>
+          <time>1915</time>
+          <p><b>爱因斯坦发表广义相对论场方程。</b>他自己也不相信这个方程所预言的那种天体真的存在。</p>
+        </li>
+        <li data-reveal>
+          <time>1916</time>
+          <p><b>史瓦西给出第一个精确解。</b>在战壕里完成的计算，包含了一个让坐标失效的半径：Rs = 2GM/c²。</p>
+        </li>
+        <li data-reveal>
+          <time>1939</time>
+          <p><b>奥本海默与斯奈德证明大质量恒星会一直坍缩下去。</b>论文发表当天，欧洲战事爆发，这个结论被搁置了近三十年。</p>
+        </li>
+        <li data-reveal>
+          <time>1974</time>
+          <p><b>霍金提出黑洞会辐射。</b>一个"黑"的东西竟然有温度，这成了后来所有矛盾的起点。</p>
+        </li>
+        <li class="is-key" data-reveal>
+          <time>2015 · 09 · 14</time>
+          <p><b>LIGO 第一次直接探测到引力波。</b>两个黑洞在 13 亿光年外并合，0.2 秒内辐射掉三个太阳的质量。这是人类第一次"听"到黑洞。</p>
+        </li>
+        <li class="is-key" data-reveal>
+          <time>2019 · 04 · 10</time>
+          <p><b>事件视界望远镜公布 M87* 的图像。</b>一个模糊的橙色甜甜圈，直径约 1000 亿公里，视直径 42 微角秒。</p>
+        </li>
+        <li class="is-key" data-reveal>
+          <time>2022 · 05 · 12</time>
+          <p><b>银河系中心的人马座 A* 被拍到。</b>质量 430 万倍太阳，距离 2.7 万光年，环的视直径约 52 微角秒。</p>
+        </li>
+      </ol>
+
+      <hr class="rule">
+
+      <div class="chapter"><span>图像</span></div>
+      <h2 data-reveal>为什么是一个甜甜圈</h2>
+      <p data-reveal>那片黑不是黑洞本身，而是它的<strong>阴影</strong>——比视界大出约 2.6 倍的区域。落在这一区域里的光线，全都被引力弯折后送进了视界，于是我们从任何方向看过去，看到的都是一个洞。周围那圈亮环，是被弯折到我们视线里的吸积盘光子。</p>
+      <p data-reveal>严格来说，这不是一张"照片"。八台射电望远镜分布在全球六个地点，通过甚长基线干涉测量，把地球变成一个口径接近一万公里的虚拟望远镜。它们记录的不是图像，而是干涉数据；最终那张图，是从四个独立小组各自重建、再比对出来的结果。</p>
+
+      <div class="donuts" data-reveal>
+        <div class="donut">
+          <div class="donut__img"></div>
+          <b>M87*</b>
+          <span>65 亿 M☉ · 42 μas</span>
+        </div>
+        <div class="donut">
+          <div class="donut__img" style="width:clamp(130px,22vw,180px)"></div>
+          <b>人马座 A*</b>
+          <span>430 万 M☉ · 52 μas</span>
+        </div>
+      </div>
+      <p class="mono" style="text-align:center">图为按比例示意重建，非原始观测数据。原始图像中橙色是人为添加的伪彩。</p>
+
+      <div class="stats" data-reveal>
+        <div><b>8 台</b><span>参与的射电望远镜，分布在六个地点</span></div>
+        <div><b>5 天</b><span>2017 年 4 月的连续观测窗口</span></div>
+        <div><b>4 PB</b><span>记录下来的原始数据量，硬盘靠卡车运送</span></div>
+      </div>
+
+      <hr class="rule">
+
+      <div class="chapter"><span>声音</span></div>
+      <h2 data-reveal>13 亿年前的一声啁啾</h2>
+      <p data-reveal>引力波的频率落在人耳可听范围内。下面这段声音不是配乐，而是 GW150914 的信号被搬移到听觉频段后的结果：两个黑洞在最后 0.2 秒里互相绕转、越转越快、频率从 35 Hz 一路升到 250 Hz，然后——安静。</p>
+
+      <div class="chirp" data-reveal>
+        <button class="chirp__btn" id="chirpBtn" aria-label="播放引力波啁啾"></button>
+        <div class="chirp__txt">
+          <b>GW150914 · 并合瞬间</b>
+          <span>点击播放引力波信号。由浏览器实时合成，不是音频文件。</span>
+          <svg class="wave" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="0,20 60,20 90,18 110,23 125,15 138,26 150,11 162,30 173,7 183,33 192,4 200,36 207,2 213,38 218,1 222,39 226,3 229,37 232,8 235,32 238,13 241,27 244,17 247,23 250,19 254,21 300,20 400,20"
+              fill="none" stroke="#ffb454" stroke-width="1.2"/>
+          </svg>
+        </div>
+      </div>
+
+      <p data-reveal style="margin-top:2.5rem">那 0.2 秒里释放的峰值功率，超过了当时宇宙中所有恒星发光的总和。而它经过 13 亿年的旅行，让地球上的两面镜子各自移动了不到质子直径的千分之一——我们就是这样"听见"它的。</p>
+
+      <p class="mono" style="margin-top:2.5rem">下一站：未知 —— 越过视界，物理开始失语。</p>
+      <p style="margin-top:2rem"><a href="frontier.html">越过视界 →</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="mono">本站所有图形均由 CSS 与 SVG 实时绘制，未使用任何照片。</p>
+    <p class="mono">数据来源：EHT Collaboration（2019、2022）· LIGO/Virgo GW150914 · Schwarzschild (1916)</p>
+    <a href="index.html">← 回到起点</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">声音已开启 · 按 M 静音</div>
+
+<script src="assets/audio.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>坠落 · 时空被压弯之后 | 事件视界</title>
+<meta name="description" content="拖动质量看时空网格如何凹陷，拖动距离看时间如何变慢：引力不是一种力，而是时空的几何。">
+<meta name="theme-color" content="#06070b">
+<script>document.documentElement.className += ' js';</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="gravity">
+
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<header class="site-head">
+  <a class="brand" href="index.html"><span class="brand__dot"></span>事件视界<span class="brand__en">EVENT HORIZON</span></a>
+  <nav class="nav">
+    <a href="index.html">远观</a>
+    <a href="anatomy.html">剖面</a>
+    <a href="gravity.html" class="is-current">坠落</a>
+    <a href="evidence.html">看见</a>
+    <a href="frontier.html">未知</a>
+  </nav>
+  <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" data-on="false" aria-label="开启或关闭声音" title="声音（M）">
+    <i></i><i></i><i></i>
+  </button>
+</header>
+<div class="progress"><i id="progressBar"></i></div>
+
+<main>
+
+  <section class="page-head">
+    <div class="wide">
+      <span class="dist-tag">第三次接近 · 10 km</span>
+      <h1>时空被压弯之后</h1>
+      <p class="lead" data-reveal>爱因斯坦说引力不是一种力。没有绳子在拉你，也没有场在推你——你只是沿着一条被质量扭曲过的、最"直"的路径往前走，而那条路恰好通向中心。</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wide">
+      <div class="panel" data-reveal>
+        <span class="panel__label">时空曲率 · 示意图，非等比</span>
+        <canvas id="grid" class="grid-canvas" aria-label="时空网格随中心质量增大而凹陷加深"></canvas>
+        <div class="controls">
+          <div class="control">
+            <div class="control__head">
+              <span>中心天体质量</span>
+              <b id="massOut">0.55 × 10⁹ M☉</b>
+            </div>
+            <input type="range" id="massSlider" min="0.1" max="1" step="0.01" value="0.55" aria-label="中心天体质量">
+          </div>
+        </div>
+        <p class="mono" style="margin-top:1.4rem">格子本身没有变，变的是它所处的空间。质量越大，同一个半径上的凹陷越深，路过的东西就被弯得越厉害。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="chapter"><span>方程 · 一</span></div>
+      <h2 data-reveal>引力不是力，是几何</h2>
+      <p data-reveal>牛顿的解释是：两个有质量的物体之间存在吸引力。这个描述极其精确，精确到能把探测器送到木星。但它没有说明这种力是通过什么传递的，也没解释为什么"引力质量"恰好等于"惯性质量"。</p>
+      <p data-reveal>广义相对论的答案是：质量会改变它周围时空的形状，而物体只是沿着弯曲时空里最接近直线的路径运动。地球绕太阳转，不是被拉住了，而是在一个被太阳压出凹槽的时空里持续地"直着走"。</p>
+      <p data-reveal>把质量压缩到足够小的体积里，这个凹槽就会深到没有底。当逃逸速度达到光速时，连光也只能往下走——那个深度，就是视界。</p>
+
+      <hr class="rule">
+
+      <div class="chapter"><span>方程 · 二</span></div>
+      <h2 data-reveal>离得越近，你的钟越慢</h2>
+      <p data-reveal>引力越强的地方，时间流逝越慢。这不是错觉，也不是仪器的误差：GPS 卫星每天要因为这件事校正约 38 微秒，否则定位每天会偏出十公里。</p>
+      <p data-reveal>在视界附近，这个效应变得极端。下面这个滑杆假设你乘坐一艘能悬停的飞船，停在距视界 r 的位置，然后和远方的观测者对比时钟。</p>
+
+      <div class="panel" data-reveal>
+        <span class="panel__label">时间膨胀 · 悬停观察者</span>
+        <div class="control__head">
+          <span>距视界的距离</span>
+          <b id="distOut">3.00 Rs</b>
+        </div>
+        <input type="range" id="distSlider" min="1.05" max="20" step="0.05" value="3" aria-label="距视界距离">
+        <div class="readout">
+          <div>
+            <b id="outTime">1.22</b>
+            <span>你的 1 秒 = 外界的 N 秒</span>
+          </div>
+          <div>
+            <b id="outDist">3810 万 km</b>
+            <span>距中心的实际距离（按 Sgr A* 计）</span>
+          </div>
+          <div>
+            <b id="outV">0.408 c</b>
+            <span>该处圆轨道的绕行速度</span>
+          </div>
+        </div>
+        <p class="mono" style="margin-top:1.4rem">拖到最左端，你会看到外界的时间几乎冻结。这意味着一件怪事：从远处看，你永远没有真正跨过视界——你只是越来越慢地、无限接近地贴在它上面，红光也越拉越长，直到彻底消失。</p>
+      </div>
+
+      <hr class="rule">
+
+      <div class="chapter"><span>身体 · 潮汐</span></div>
+      <h2 data-reveal>被拉成一根面条</h2>
+      <p data-reveal>引力随距离衰减？在黑洞附近，这个衰减非常剧烈：你的脚比头更靠近中心，受到的引力明显更强。两者之差就是潮汐力，它会把你在径向拉长、在横向压扁——物理学家给这个过程起了个不太好听的名字：<em>意面化（spaghettification）</em>。</p>
+      <p data-reveal>关键在于，潮汐力的强弱取决于黑洞的<strong>密度</strong>，而不是质量。恒星级黑洞的视界只有几十公里，你在视界外就被撕碎；而 M87* 那样的超大质量黑洞，视界半径接近 200 亿公里，视界处的潮汐力比地球表面还温和——你可以完好地穿过去，然后在接近中心时才被撕开。</p>
+      <p data-reveal>这也解释了一个反直觉的事实：<strong>越大的黑洞，越"温柔"</strong>。想活着越过视界，就得挑一个尽可能大的。</p>
+
+      <p class="mono" style="margin-top:2.5rem">下一站：看见 —— 回到地球，看看人类是怎么真的拍到它的。</p>
+      <p style="margin-top:2rem"><a href="evidence.html">回到地球 →</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="mono">本站所有图形均由 CSS 与 SVG 实时绘制，未使用任何照片。</p>
+    <p class="mono">数据来源：EHT Collaboration（2019、2022）· LIGO/Virgo GW150914 · Schwarzschild (1916)</p>
+    <a href="index.html">← 回到起点</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">声音已开启 · 按 M 静音</div>
+
+<script src="assets/audio.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>

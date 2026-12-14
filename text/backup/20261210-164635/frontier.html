@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>未知 · 物理开始失语的地方 | 事件视界</title>
+<meta name="description" content="信息悖论、霍金辐射、白洞与虫洞：越过事件视界之后，三种都还没有被证实的结局。">
+<meta name="theme-color" content="#06070b">
+<script>document.documentElement.className += ' js';</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="frontier">
+
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<header class="site-head">
+  <a class="brand" href="index.html"><span class="brand__dot"></span>事件视界<span class="brand__en">EVENT HORIZON</span></a>
+  <nav class="nav">
+    <a href="index.html">远观</a>
+    <a href="anatomy.html">剖面</a>
+    <a href="gravity.html">坠落</a>
+    <a href="evidence.html">看见</a>
+    <a href="frontier.html" class="is-current">未知</a>
+  </nav>
+  <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" data-on="false" aria-label="开启或关闭声音" title="声音（M）">
+    <i></i><i></i><i></i>
+  </button>
+</header>
+<div class="progress"><i id="progressBar"></i></div>
+
+<main>
+
+  <section class="page-head">
+    <div class="wide">
+      <span class="dist-tag">第五次接近 · 视界以内</span>
+      <h1>物理开始失语的地方</h1>
+      <p class="lead" data-reveal>前面的四页，讲的都是已经被观测支持的东西。这一页不一样：这里的问题，至今没有答案——只有一个比一个更精致的猜想。</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="chapter"><span>悖论</span></div>
+      <h2 data-reveal>一本书烧掉之后，信息去哪了</h2>
+      <p data-reveal>量子力学有一条几乎不可让渡的规则：信息不会真正消失。把一本书记录的所有微观状态烧掉，理论上你仍然可以从灰烬和辐射里把它们全部还原——过程可逆，信息守恒。</p>
+      <p data-reveal>黑洞看起来违反这条规则。它吞下东西，只向外辐射出完全热化的霍金辐射，而热辐射不携带任何关于"吞了什么"的信息。等黑洞蒸发殆尽，那些信息似乎就凭空消失了。</p>
+      <p data-reveal>这个问题困扰了物理学界近五十年。霍金和索恩曾与普雷斯基尔打赌，说信息确实会丢失；2004 年霍金认输，但赌注的解决方式至今仍有争议。下面三种，是目前最主要的三种立场——一次只看一种，选你愿意相信的那个。</p>
+
+      <div class="choices" data-reveal>
+        <button class="choice" aria-expanded="false">
+          <span class="choice__q"><i>01</i>信息真的被销毁了</span>
+          <span class="choice__a">如果霍金辐射是严格热化的，那么黑洞蒸发之后，落入物质的信息就永久消失了，量子力学的可逆性被打破。代价极大：这会动摇整个量子理论的地基。多数人不愿接受，但也没有人能用观测否定它。</span>
+        </button>
+        <button class="choice" aria-expanded="false">
+          <span class="choice__q"><i>02</i>信息藏在视界上</span>
+          <span class="choice__a">全息原理：一个三维体积里的全部信息，可以完整地编码在它的二维边界上。按这种看法，黑洞不是信息的坟墓，而是一块容量惊人的硬盘；落入的物质在视界上留下了完整的印记。这个思路启发了后来整个凝聚态物理与量子引力的交叉领域。</span>
+        </button>
+        <button class="choice" aria-expanded="false">
+          <span class="choice__q"><i>03</i>信息随辐射逃出来了</span>
+          <span class="choice__a">霍金辐射并非完全随机，它带着极其微弱的关联，这些关联最终足以把信息一点点带出去。近年的"量子极端面"与"岛屿公式"计算给出了支持性的结果，但完整的、自洽的机制还没有被写出来。这可能是目前最有希望的一条路。</span>
+        </button>
+      </div>
+
+      <hr class="rule">
+
+      <div class="chapter"><span>辐射</span></div>
+      <h2 data-reveal>黑洞不是完全黑的</h2>
+      <p data-reveal>1974 年，霍金把量子场论放到弯曲时空里，得到一个意外结果：视界附近会不断产生粒子对，其中一个掉进去，另一个逃出来。从远处看，黑洞在稳定地发光。</p>
+      <p data-reveal>这种辐射的温度与质量成反比——<strong>越小的黑洞越热</strong>。一个太阳质量的黑洞，温度只有 6×10⁻⁸ 开尔文，比宇宙微波背景还冷得多，因此它现在其实在吸收而不是在辐射。要让黑洞真正开始蒸发，得等到宇宙冷到那个程度，那是 10⁶⁷ 年以后的事。</p>
+
+      <div class="stats" data-reveal>
+        <div><b>6 × 10⁻⁸ K</b><span>一个太阳质量黑洞的霍金温度</span></div>
+        <div><b>10⁶⁷ 年</b><span>它完全蒸发所需要的时间</span></div>
+        <div><b>∝ 1/M</b><span>质量越小，辐射越强，蒸发越快</span></div>
+      </div>
+
+      <hr class="rule">
+
+      <div class="chapter"><span>澄清</span></div>
+      <h2 data-reveal>白洞和虫洞，目前只是解</h2>
+      <p data-reveal>把史瓦西解在时间上反演，会得到一个只吐不吃的天体，叫白洞。把克尔解延拓下去，会出现连接两个区域的桥，叫爱因斯坦—罗森桥。这两个东西在数学上都成立，在物理学上却都缺乏证据——而且它们都极不稳定：任何一点扰动就会让桥塌掉。</p>
+      <p data-reveal>它们更像方程的边界，而不是宇宙的景点。<strong>把"数学上允许"当成"物理上存在"，是科普里最常见的一种越界。</strong>到目前为止，没有任何观测支持白洞或可穿越虫洞存在。</p>
+
+      <blockquote class="quote" data-reveal>
+        我们知道的越多，越清楚自己站在一个还没被照亮的房间门口。
+        <cite>— 关于黑洞，也关于物理学本身</cite>
+      </blockquote>
+
+      <hr class="rule">
+
+      <h2 data-reveal>旅程到这里结束</h2>
+      <p data-reveal>你越过了视界。对外面的宇宙来说，你停在了那条线上，永远年轻，也永远不再发出任何信号；对你自己来说，你只经历了不到一分钟的自由落体，然后就到了所有已知物理都失效的地方。</p>
+      <p data-reveal>而此刻，你其实仍然坐在屏幕前，距 M87* 五千五百万光年。刚才那一切，都发生在人类的想象和方程里——这大概也是它最迷人的地方。</p>
+
+      <p style="margin-top:2.5rem"><a href="index.html">← 回到 5500 万光年之外</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="mono">本站所有图形均由 CSS 与 SVG 实时绘制，未使用任何照片。</p>
+    <p class="mono">数据来源：EHT Collaboration（2019、2022）· LIGO/Virgo GW150914 · Hawking (1974)</p>
+    <a href="index.html">← 回到起点</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">声音已开启 · 按 M 静音</div>
+
+<script src="assets/audio.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>

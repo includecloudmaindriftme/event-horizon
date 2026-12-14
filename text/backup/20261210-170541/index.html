@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>事件视界 · 一次坠入黑洞的旅程</title>
+<meta name="description" content="从 5500 万光年外开始，依次靠近、切开、坠落、回望并越过一个黑洞的事件视界。五段式科普专题，全部图形由 CSS 与 SVG 绘制。">
+<meta name="theme-color" content="#06070b">
+<script>document.documentElement.className += ' js';</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="index">
+
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<header class="site-head">
+  <a class="brand" href="index.html"><span class="brand__dot"></span>事件视界<span class="brand__en">EVENT HORIZON</span></a>
+  <nav class="nav">
+    <a href="index.html" class="is-current">远观</a>
+    <a href="anatomy.html">剖面</a>
+    <a href="gravity.html">坠落</a>
+    <a href="evidence.html">看见</a>
+    <a href="frontier.html">未知</a>
+  </nav>
+  <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" data-on="false" aria-label="开启或关闭声音" title="声音（M）">
+    <i></i><i></i><i></i>
+  </button>
+</header>
+<div class="progress"><i id="progressBar"></i></div>
+
+<main>
+
+  <section class="hero">
+    <div class="hero__stage">
+      <div class="hero__visual" aria-hidden="true">
+        <svg viewBox="0 0 1200 760" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="halo">
+              <stop offset="0" stop-color="#ffb454" stop-opacity=".30"/>
+              <stop offset=".42" stop-color="#ff8c3a" stop-opacity=".11"/>
+              <stop offset="1" stop-color="#ff8c3a" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="shadow">
+              <stop offset="0" stop-color="#000" stop-opacity="1"/>
+              <stop offset=".84" stop-color="#000" stop-opacity="1"/>
+              <stop offset="1" stop-color="#000" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="disk" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#ffb454" stop-opacity="0"/>
+              <stop offset=".16" stop-color="#ffd9a0" stop-opacity=".9"/>
+              <stop offset=".5" stop-color="#fff4e2" stop-opacity="1"/>
+              <stop offset=".84" stop-color="#ffab4a" stop-opacity=".9"/>
+              <stop offset="1" stop-color="#ffb454" stop-opacity="0"/>
+            </linearGradient>
+            <filter id="soft7" x="-25%" y="-40%" width="150%" height="180%">
+              <feGaussianBlur stdDeviation="7"/>
+            </filter>
+            <filter id="soft3" x="-20%" y="-30%" width="140%" height="160%">
+              <feGaussianBlur stdDeviation="3"/>
+            </filter>
+            <filter id="soft1" x="-15%" y="-25%" width="130%" height="150%">
+              <feGaussianBlur stdDeviation="1.2"/>
+            </filter>
+          </defs>
+
+          <!-- 第 4 层 · 远：弥散光晕。位移最小，给整幅画面定一个"很远"的底 -->
+          <g class="pl" style="--d:.22">
+            <g class="drift" style="--t:34s">
+              <ellipse cx="600" cy="380" rx="440" ry="200" fill="url(#halo)"/>
+            </g>
+          </g>
+
+          <!-- 第 3 层 · 中远：吸积盘后缘。被视界挡住的那半边 -->
+          <g class="pl" style="--d:.55;--r:-1">
+            <g class="drift" style="--t:26s;--dl:-7s">
+              <g transform="rotate(-6 600 380)">
+                <path d="M300,380 A300,78 0 0 1 900,380" fill="none" stroke="url(#disk)" stroke-width="14" opacity=".45" filter="url(#soft7)"/>
+                <path d="M300,380 A300,78 0 0 1 900,380" fill="none" stroke="url(#disk)" stroke-width="4" opacity=".7"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- 第 2 层 · 主：视界、影子、光子环。整幅画面的基准面 -->
+          <g class="pl" style="--d:1">
+            <g class="drift" style="--t:21s;--dl:-13s">
+              <circle cx="600" cy="380" r="106" fill="url(#shadow)"/>
+              <circle cx="600" cy="380" r="102" fill="none" stroke="#fac775" stroke-width="1.6" opacity=".85"/>
+              <path d="M502,334 A108,108 0 0 1 698,334" fill="none" stroke="#ffe3b8" stroke-width="9" opacity=".45" filter="url(#soft3)"/>
+              <path d="M502,334 A108,108 0 0 1 698,334" fill="none" stroke="#ffe9c9" stroke-width="3" opacity=".95" filter="url(#soft1)"/>
+            </g>
+          </g>
+
+          <!-- 第 1 层 · 近：吸积盘前缘。位移最大，会在视界上滑过去 -->
+          <g class="pl" style="--d:1.5;--r:1.6">
+            <g class="drift" style="--t:17s;--dl:-4s">
+              <g transform="rotate(-6 600 380)">
+                <path d="M300,380 A300,78 0 0 0 900,380" fill="none" stroke="url(#disk)" stroke-width="16" opacity=".5" filter="url(#soft7)"/>
+                <path d="M300,380 A300,78 0 0 0 900,380" fill="none" stroke="url(#disk)" stroke-width="6"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="hero__text">
+      <span class="eyebrow">M87* · 5.5 × 10⁷ 光年</span>
+      <h1>事件视界</h1>
+      <p class="hero__sub">在它之内，未来是一个地点，而不是一个方向。</p>
+      <div class="hero__meta">
+        <span><i></i>史瓦西半径 2.95 km / M☉</span>
+        <span><i></i>银河系中心 430 万 M☉</span>
+        <span><i></i>首张照片 2019</span>
+      </div>
+    </div>
+
+    <div class="scroll-cue">向下坠落<span></span></div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="chapter"><span>序 · 距离</span></div>
+      <h2 data-reveal>你看见的，是它五千五百万年前的样子</h2>
+      <p class="lead" data-reveal>光从 M87 星系的核心出发，穿过五千五百万年的真空，才落在你的视网膜上。此刻你读到的每一个字，描述的都不是它的现在，而是它在恐龙灭绝之前、甚至更早时候的一次呼吸。</p>
+      <p data-reveal>这就是黑洞给我们出的第一个难题：它是宇宙中唯一一种我们永远无法与之"同时"的物体。因为它把时间本身、把因果本身，都塞进了一个半径只有几十亿公里的球里。</p>
+      <p data-reveal>接下来的四页，是一次单向的旅程。你会从远处看清它的轮廓，然后看见它被切开的内部，接着开始坠落，在坠落中回头看一眼人类留下的证据，最后越过那条线——那里没有回头路，也没有已知的物理。</p>
+
+      <div class="stats" data-reveal>
+        <div>
+          <b>2.95 km</b>
+          <span>一个太阳质量的黑洞，视界半径只有这么多</span>
+        </div>
+        <div>
+          <b>4.3 × 10⁶</b>
+          <span>银河系中心人马座 A* 的质量，单位为太阳质量</span>
+        </div>
+        <div>
+          <b>42 μas</b>
+          <span>M87* 阴影的视直径，相当于从地球看月球上的一只橘子</span>
+        </div>
+      </div>
+
+      <hr class="rule">
+
+      <div class="chapter"><span>远观 · 温度</span></div>
+      <h2 data-reveal>黑洞不完全是黑的</h2>
+      <p data-reveal>1974 年，霍金把量子场论放到弯曲时空之中，得到一个当时并未预期的结果：视界附近的真空并不空，会持续产生粒子对，一个落入视界，另一个逃向远处。对远处的观测者而言，这个黑洞具有温度，并且在持续辐射。</p>
+      <p data-reveal>辐射温度与质量成反比：质量越小，温度越高。太阳质量黑洞的霍金温度约为 6 × 10⁻⁸ K，远低于 2.7 K 的宇宙微波背景，因此它目前吸收的能量多于发出的能量。蒸发要等背景温度降到它之下才开始，对太阳质量黑洞而言，那是 10⁶⁷ 年之后。</p>
+
+      <div class="stats" data-reveal>
+        <div>
+          <b>6 × 10⁻⁸ K</b>
+          <span>一个太阳质量黑洞的霍金温度</span>
+        </div>
+        <div>
+          <b>10⁶⁷ 年</b>
+          <span>完全蒸发所需的时间</span>
+        </div>
+        <div>
+          <b>&#8733; 1/M</b>
+          <span>温度与质量成反比</span>
+        </div>
+      </div>
+
+      <hr class="rule">
+
+      <div class="chapter"><span>路径 · 五次接近</span></div>
+      <h2 data-reveal>选择从哪一步开始</h2>
+      <p data-reveal>五页是一条完整的路线，也可以从任意一处跳进去。每一页都在靠近一点，右上角的导航是这条路的刻度。</p>
+
+      <div class="entries">
+        <a class="entry" href="anatomy.html" data-reveal>
+          <span class="entry__d">≈ 10⁴ km</span>
+          <span>
+            <span class="entry__t">剖面 · 一台宇宙机器的内部</span>
+            <span class="entry__x">吸积盘、光子球、最内稳定圆轨道、事件视界——从外到内，逐层切开。</span>
+          </span>
+          <span class="entry__i">→</span>
+        </a>
+        <a class="entry" href="gravity.html" data-reveal>
+          <span class="entry__d">10 km</span>
+          <span>
+            <span class="entry__t">坠落 · 时空被压弯之后</span>
+            <span class="entry__x">拖动质量，看网格如何凹陷；拖动距离，看你的钟如何变慢。</span>
+          </span>
+          <span class="entry__i">→</span>
+        </a>
+        <a class="entry" href="evidence.html" data-reveal>
+          <span class="entry__d">回到地球</span>
+          <span>
+            <span class="entry__t">看见 · 人类真的拍到了它</span>
+            <span class="entry__x">从爱因斯坦的方程到八台望远镜，以及一声可以听见的引力波。</span>
+          </span>
+          <span class="entry__i">→</span>
+        </a>
+        <a class="entry" href="frontier.html" data-reveal>
+          <span class="entry__d">视界以内</span>
+          <span>
+            <span class="entry__t">未知 · 物理开始失语的地方</span>
+            <span class="entry__x">信息悖论、霍金辐射、白洞——三种都还没有被证实的结局。</span>
+          </span>
+          <span class="entry__i">→</span>
+        </a>
+      </div>
+
+      <blockquote class="quote" data-reveal>
+        我们不曾在任何一张照片里看到黑洞。<br>我们看到的是它吃掉光之后，留下的那个空位。
+        <cite>— 关于 2019 年 EHT 图像的一种读法</cite>
+      </blockquote>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="mono">本站所有图形均由 CSS 与 SVG 实时绘制</p>
+    <p class="mono">数据来源：EHT Collaboration（2019、2022）· LIGO/Virgo GW150914 · Schwarzschild (1916)</p>
+    <a href="anatomy.html">开始第一次接近 →</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">声音已开启 · 按 M 静音</div>
+
+<script src="assets/audio.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>

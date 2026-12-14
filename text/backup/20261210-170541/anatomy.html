@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>剖面 · 一台宇宙机器的内部 | 事件视界</title>
+<meta name="description" content="从相对论喷流到奇点，逐层切开一个黑洞：吸积盘、光子球、最内稳定圆轨道、事件视界，以及为什么视界不是一层壳。">
+<meta name="theme-color" content="#06070b">
+<script>document.documentElement.className += ' js';</script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="anatomy">
+
+<canvas id="stars" aria-hidden="true"></canvas>
+
+<header class="site-head">
+  <a class="brand" href="index.html"><span class="brand__dot"></span>事件视界<span class="brand__en">EVENT HORIZON</span></a>
+  <nav class="nav">
+    <a href="index.html">远观</a>
+    <a href="anatomy.html" class="is-current">剖面</a>
+    <a href="gravity.html">坠落</a>
+    <a href="evidence.html">看见</a>
+    <a href="frontier.html">未知</a>
+  </nav>
+  <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" data-on="false" aria-label="开启或关闭声音" title="声音（M）">
+    <i></i><i></i><i></i>
+  </button>
+</header>
+<div class="progress"><i id="progressBar"></i></div>
+
+<main>
+
+  <section class="page-head">
+    <div class="wide">
+      <span class="dist-tag">第二次接近 · ≈ 10⁴ km</span>
+      <h1>一台宇宙机器的内部</h1>
+      <p class="lead" data-reveal>黑洞是宇宙里结构最简单的大质量天体：只需要质量和自转两个数字，就能把它完整描述。从外面看过去，它至少有六层可以拆开。</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:1rem">
+    <div class="wide">
+      <div class="anat">
+        <div class="anat__fig" data-reveal>
+          <svg viewBox="0 0 900 620" role="img" aria-label="黑洞分层剖面示意图">
+            <defs>
+              <linearGradient id="jetGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#6ec1e4" stop-opacity="0"/>
+                <stop offset=".75" stop-color="#9ad6e8" stop-opacity=".22"/>
+                <stop offset="1" stop-color="#ffd9a0" stop-opacity=".4"/>
+              </linearGradient>
+              <linearGradient id="diskGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#ffb454" stop-opacity="0"/>
+                <stop offset=".2" stop-color="#ffb454" stop-opacity=".7"/>
+                <stop offset=".5" stop-color="#ffe3b8" stop-opacity=".95"/>
+                <stop offset=".8" stop-color="#ffb454" stop-opacity=".7"/>
+                <stop offset="1" stop-color="#ffb454" stop-opacity="0"/>
+              </linearGradient>
+              <filter id="glowS" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="4"/>
+              </filter>
+            </defs>
+
+            <g class="layer" data-layer="jet">
+              <path d="M446,296 L454,296 L502,0 L398,0 Z" fill="url(#jetGrad)"/>
+              <path d="M446,324 L454,324 L502,620 L398,620 Z" fill="url(#jetGrad)"/>
+            </g>
+
+            <g class="layer" data-layer="disk">
+              <g transform="rotate(-5 450 310)">
+                <ellipse cx="450" cy="310" rx="300" ry="70" fill="none" stroke="url(#diskGrad)" stroke-width="22" opacity=".22" filter="url(#glowS)"/>
+                <ellipse cx="450" cy="310" rx="300" ry="70" fill="none" stroke="url(#diskGrad)" stroke-width="7"/>
+                <ellipse cx="450" cy="310" rx="300" ry="70" fill="none" stroke="transparent" stroke-width="34" pointer-events="stroke"/>
+              </g>
+            </g>
+
+            <g class="layer" data-layer="isco">
+              <circle cx="450" cy="310" r="270" fill="none" stroke="#6ec1e4" stroke-width="1.2" stroke-dasharray="4 6" opacity=".75"/>
+              <circle cx="450" cy="310" r="270" fill="none" stroke="transparent" stroke-width="22" pointer-events="stroke"/>
+            </g>
+
+            <g class="layer" data-layer="photon">
+              <circle cx="450" cy="310" r="135" fill="none" stroke="#9ad6e8" stroke-width="1.4" stroke-dasharray="4 6" opacity=".85"/>
+              <circle cx="450" cy="310" r="135" fill="none" stroke="transparent" stroke-width="22" pointer-events="stroke"/>
+            </g>
+
+            <g class="layer is-active" data-layer="horizon">
+              <circle cx="450" cy="310" r="90" fill="#04050a"/>
+              <circle cx="450" cy="310" r="90" fill="none" stroke="#fac775" stroke-width="2"/>
+              <circle cx="450" cy="310" r="90" fill="none" stroke="#fac775" stroke-width="10" opacity=".18" filter="url(#glowS)"/>
+              <circle cx="450" cy="310" r="90" fill="none" stroke="transparent" stroke-width="20" pointer-events="stroke"/>
+            </g>
+
+            <g class="layer" data-layer="singularity">
+              <circle cx="450" cy="310" r="5" fill="#fff6e6"/>
+              <circle cx="450" cy="310" r="16" fill="none" stroke="transparent" stroke-width="24" pointer-events="stroke"/>
+            </g>
+
+            <g opacity=".7">
+              <line x1="70" y1="40" x2="70" y2="220" stroke="rgba(233,230,224,.28)" stroke-width=".5"/>
+              <line x1="64" y1="40" x2="76" y2="40" stroke="rgba(233,230,224,.28)" stroke-width=".5"/>
+              <line x1="64" y1="175" x2="76" y2="175" stroke="rgba(233,230,224,.28)" stroke-width=".5"/>
+              <line x1="64" y1="220" x2="76" y2="220" stroke="rgba(233,230,224,.28)" stroke-width=".5"/>
+              <line x1="70" y1="310" x2="70" y2="220" stroke="rgba(233,230,224,.18)" stroke-width=".5" stroke-dasharray="2 5"/>
+              <line x1="70" y1="310" x2="356" y2="310" stroke="rgba(233,230,224,.18)" stroke-width=".5" stroke-dasharray="2 5"/>
+              <text x="82" y="44" style="font-family:var(--mono);font-size:10px;letter-spacing:.1em" fill="#8a8a93">3 Rs</text>
+              <text x="82" y="179" style="font-family:var(--mono);font-size:10px;letter-spacing:.1em" fill="#8a8a93">1.5 Rs</text>
+              <text x="82" y="224" style="font-family:var(--mono);font-size:10px;letter-spacing:.1em" fill="#8a8a93">1 Rs</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="anat__side" data-reveal>
+          <p class="panel__label">点击任意一层</p>
+          <div class="layer-list">
+            <button data-layer="jet">相对论喷流</button>
+            <button data-layer="disk">吸积盘</button>
+            <button data-layer="photon">光子球</button>
+            <button data-layer="isco">ISCO</button>
+            <button data-layer="horizon" class="is-active">事件视界</button>
+            <button data-layer="singularity">奇点</button>
+          </div>
+
+          <div class="layer-info">
+            <article data-info="jet">
+              <h3>相对论喷流</h3>
+              <p>并非所有落进去的物质都会被吞下。一部分在极强磁场中被加速到接近光速，沿自转轴甩出去，形成两束细长的喷流，长度可以超过所在的整个星系。M87* 的喷流在射电波段清晰可见，正是它最早引起注意的原因。</p>
+              <span class="formula">v &gt; 0.99 c · 长度可达 10⁵ 光年</span>
+            </article>
+            <article data-info="disk">
+              <h3>吸积盘</h3>
+              <p>物质不会笔直掉进去。它们先在周围绕行、碰撞、摩擦，被加热到上千万度，形成一个发光的等离子体盘。摩擦把角动量一点点带走，物质才能缓慢内迁——引力势能中约有一成转成辐射，这个效率比恒星中心的核聚变还高。</p>
+              <span class="formula">辐射效率 ≈ 10% · 温度 ~10⁷ K</span>
+            </article>
+            <article data-info="photon">
+              <h3>光子球</h3>
+              <p>在 1.5 Rs 处，光子可以沿着圆形轨道绕黑洞运行。再往里一点，光就只能螺旋着掉下去。这也是"能被看见"的极限边界：在这个半径之外发出的光，还有机会绕一圈后逃出来。</p>
+              <span class="formula">r = 1.5 Rs = 3GM/c²</span>
+            </article>
+            <article data-info="isco">
+              <h3>最内稳定圆轨道</h3>
+              <p>3 Rs。比这更近的地方不存在稳定的圆形轨道——找不到任何一个速度能让你一直绕下去。物质一旦越过这条线，就只能在极短时间内坠入视界。吸积盘的内缘通常就停在这里，所以它也是整个系统最亮、最热的地方。</p>
+              <span class="formula">r(ISCO) = 3 Rs（不转动黑洞）</span>
+            </article>
+            <article data-info="horizon" class="is-open">
+              <h3>事件视界</h3>
+              <p>1 Rs。它不是一层壳，也不是某种"表面"，而是一个因果分界：在这个球面以内，所有可能的未来都指向中心。跨过它的那一刻，你自己毫无感觉——没有撞击，没有撕裂，也没有任何可以就地测量的异常。你只是再也不能回头了。</p>
+              <span class="formula">Rs = 2GM/c²</span>
+            </article>
+            <article data-info="singularity">
+              <h3>奇点</h3>
+              <p>在经典广义相对论里，所有质量最终汇聚到 r = 0 的一点，密度与曲率趋于无穷。绝大多数物理学家认为这不是真相，而是理论在此失效的信号——需要一套还没完成的量子引力才能描述。所以"奇点"三个字，更接近一句"此处无话可说"。</p>
+              <span class="formula">曲率 → ∞（经典理论失效）</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="chapter"><span>常见误解</span></div>
+      <h2 data-reveal>视界不是一层壳，而是一个方向</h2>
+      <p data-reveal>几乎所有示意图都会把事件视界画成一个发光的球面，让人以为穿过它像是穿过一层膜。这个画面误导得很彻底。</p>
+      <p data-reveal>更准确的说法是：在视界以外，"向中心靠近"只是空间中的一个可选方向，你完全可以加速离开；而在视界以内，时间的方向和空间的方向互换了角色——向中心靠近变成了唯一可能的"未来"，就像你无法阻止下一秒到来一样，你也无法阻止自己靠近奇点。这不是引力太强拉住了你，而是"离开"这个词在那里已经不存在了。</p>
+      <p data-reveal>另一个常见误解是视界有"潮汐撕裂"。对恒星级黑洞确实如此，但对 M87* 这种 65 亿倍太阳质量的巨兽，视界处的潮汐力弱得惊人——你会完好无损地穿过去，然后在中心附近才被撕开。大的黑洞反而"温柔"。</p>
+
+      <blockquote class="quote" data-reveal>
+        在视界上，未来不是一个方向，而是一个地点。
+        <cite>— 广义相对论对"内"与"外"的定义</cite>
+      </blockquote>
+
+      <hr class="rule">
+
+      <p class="mono">下一站：坠落 —— 拖动滑杆，看看时空究竟被压弯成什么样。</p>
+      <p style="margin-top:2rem"><a href="gravity.html">继续坠落 →</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="mono">本站所有图形均由 CSS 与 SVG 实时绘制</p>
+    <p class="mono">数据来源：EHT Collaboration（2019、2022）· LIGO/Virgo GW150914 · Schwarzschild (1916)</p>
+    <a href="index.html">← 回到起点</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">声音已开启 · 按 M 静音</div>
+
+<script src="assets/audio.js"></script>
+<script src="assets/main.js"></script>
+</body>
+</html>
